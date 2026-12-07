@@ -1,0 +1,85 @@
+{
+  "id": "ubr.signin.token.subscription",
+  "name": "北京环球签到（Token 版）",
+  "author": "本地定制",
+  "apps": [
+    {
+      "id": "ubr.signin",
+      "name": "北京环球一键签到",
+      "desc": "Quantumult X + BoxJS｜不调用 wx.login code，不依赖 wx_server。凭证由 QX 重写自动保存，仅完成每日签到，不自动抽奖。",
+      "keys": [
+        "ubr_token",
+        "ubr_user_id",
+        "ubr_activity_code",
+        "ubr_path_prefix",
+        "ubr_pool_choice",
+        "ubr_notify",
+        "ubr_debug",
+        "ubr_updated_at"
+      ],
+      "settings": [
+        {
+          "id": "ubr_token",
+          "name": "登录 Token（通常无需手填）",
+          "val": "",
+          "type": "textarea",
+          "placeholder": "开启 QX 重写后，打开小程序进入签到页即可自动写入",
+          "rows": 3,
+          "autoGrow": false,
+          "desc": "保存 ArrowAuthorization，需包含 Bearer 前缀。不要把此值发给他人。"
+        },
+        {
+          "id": "ubr_user_id",
+          "name": "userId（通常无需手填）",
+          "val": "",
+          "type": "text",
+          "placeholder": "与 Token 一起自动写入",
+          "desc": "只保存用户 ID，不保存姓名、手机号或身份证等资料。"
+        },
+        {
+          "id": "ubr_pool_choice",
+          "name": "奖池选择（默认不选）",
+          "val": "off",
+          "type": "text",
+          "placeholder": "off / ticket1 / ticket2 / hotel",
+          "desc": "仅在签到接口明确要求选奖池时生效。ticket1=指定日门票5折；ticket2=门票+优速通套餐5折；hotel=酒店5折；off=提示手动选择。"
+        },
+        {
+          "id": "ubr_activity_code",
+          "name": "活动代码",
+          "val": "2026_UBR_YUNYINGQIU",
+          "type": "text",
+          "desc": "当前 HAR 对应活动，正常情况下不要修改。"
+        },
+        {
+          "id": "ubr_path_prefix",
+          "name": "接口前缀",
+          "val": "/2026_ubr_yunyingqiu",
+          "type": "text",
+          "desc": "与活动代码对应，正常情况下不要修改。"
+        },
+        {
+          "id": "ubr_notify",
+          "name": "系统通知",
+          "val": true,
+          "type": "boolean",
+          "desc": "签到结果、Token 更新及失效提醒。"
+        },
+        {
+          "id": "ubr_debug",
+          "name": "调试日志",
+          "val": false,
+          "type": "boolean",
+          "desc": "输出接口路径和请求体，不输出完整 Token。"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "⚡ 一键签到",
+          "script": "https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ubr_signin.js"
+        }
+      ],
+      "author": "本地定制"
+    }
+  ]
+}
