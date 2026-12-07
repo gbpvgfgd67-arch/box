@@ -75,6 +75,18 @@ Token 失效后重新进入小程序签到页即可自动更新。
 0 9 * * * https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ybxq/ybxq_sign.js, tag=友邦友享打卡, enabled=true
 ```
 
+### 自动抓取凭证（推荐）
+
+```text
+[rewrite_local]
+^https?:\/\/oeapi\.aia\.com\.cn\/ url script-request-header https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ybxq/ybxq_capture.js
+
+[mitm]
+hostname = oeapi.aia.com.cn
+```
+
+进小程序后自动写入 `stoken / ltoken / oneId / deviceId`，四项有变化才会弹通知。请求体 AES 加密，`code` 抓不到，需手工填一次。
+
 ### 需要填写
 
 BoxJS 打开「友邦友享」面板，填 5 项：`stoken`、`ltoken`、`oneId`、`deviceId`、`code`（均可从 `oeapi.aia.com.cn` 抓包获得）。多账号填 JSON 数组即可。

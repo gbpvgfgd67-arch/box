@@ -54,6 +54,23 @@ QX 编辑配置，加入：
 
 每天 9 点自动打卡并推送结果通知。
 
+### 3.5 自动抓取凭证（推荐）
+
+不想手工翻抓包记录，就加这条 rewrite，进小程序时自动把 `stoken / ltoken / oneId / deviceId` 写进偏好：
+
+```
+[rewrite_local]
+^https?:\/\/oeapi\.aia\.com\.cn\/ url script-request-header https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ybxq/ybxq_capture.js
+
+[mitm]
+hostname = oeapi.aia.com.cn
+```
+
+- 只读请求头，不修改、不拦截任何请求
+- 四项值有变化时才弹通知，不会每次请求都刷屏
+- 请求体是 AES 加密的，`code` 抓不到，仍需手工填一次（服务端不校验时效）
+- 抓完去 BoxJS 的「友邦友享」面板看一眼，四项已自动填好即可运行
+
 ### 4. 一键手动签到（可选）
 加一条 rewrite，之后在 Safari 打开 `http://ybxq.sign.local/sign` 即触发：
 
