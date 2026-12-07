@@ -1,0 +1,90 @@
+{
+  "name": "友邦友享签到",
+  "apps": [
+    {
+      "id": "ybxq",
+      "name": "友邦友享",
+      "author": "@清言",
+      "repo": "",
+      "script": "https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ybxq/ybxq_sign.js",
+      "icon": "https://e-static.aia.com.cn/favicon.ico",
+      "desc": "友邦友享微信小程序「了不起的好习惯」每日打卡脚本。使用抓包获得的长效凭据（stoken/ltoken），无需每次抓包获取微信 code。配合 QuantumultX [task_local] 定时任务实现每日自动打卡领友星。",
+      "keys": [
+        "@ybxq.stoken",
+        "@ybxq.ltoken",
+        "@ybxq.oneId",
+        "@ybxq.deviceId",
+        "@ybxq.code",
+        "@ybxq.accounts"
+      ],
+      "settings": [
+        {
+          "id": "@ybxq.lastResult",
+          "name": "最近一次签到结果（脚本自动写入）",
+          "val": "",
+          "type": "textarea",
+          "app": "ybxq",
+          "intro": "每次脚本运行后自动更新，可在 BoxJS 里直接查看。"
+        }
+      ],
+      "datas": [
+        {
+          "id": "@ybxq.stoken",
+          "name": "stoken（必填）",
+          "val": "",
+          "type": "textarea",
+          "app": "ybxq",
+          "intro": "抓包 oeapi.aia.com.cn 任意请求头里的 stoken（eyJ开头的一长串 JWT，完整复制）"
+        },
+        {
+          "id": "@ybxq.ltoken",
+          "name": "ltoken（必填）",
+          "val": "",
+          "type": "textarea",
+          "app": "ybxq",
+          "intro": "抓包请求头里的 ltoken（32位字符串）"
+        },
+        {
+          "id": "@ybxq.oneId",
+          "name": "oneId（必填）",
+          "val": "",
+          "type": "text",
+          "app": "ybxq",
+          "intro": "抓包请求头里的 oneId"
+        },
+        {
+          "id": "@ybxq.deviceId",
+          "name": "deviceId（必填）",
+          "val": "",
+          "type": "text",
+          "app": "ybxq",
+          "intro": "抓包请求头里的 deviceId（即 openId，oae 开头）"
+        },
+        {
+          "id": "@ybxq.code",
+          "name": "code（必填）",
+          "val": "",
+          "type": "textarea",
+          "app": "ybxq",
+          "intro": "抓包 dayPunch 请求体里的 code 字段原值。服务端只校验非空、不校验时效，抓一次可长期复用"
+        },
+        {
+          "id": "@ybxq.activityTaskRecordId",
+          "name": "activityTaskRecordId（选填）",
+          "val": "",
+          "type": "text",
+          "app": "ybxq",
+          "intro": "个人打卡任务ID。留空脚本会自动从接口发现；仅当自动发现失败时填写"
+        },
+        {
+          "id": "@ybxq.accounts",
+          "name": "多账号（选填）",
+          "val": "",
+          "type": "textarea",
+          "app": "ybxq",
+          "intro": "JSON 数组，每项含 stoken/ltoken/oneId/deviceId/code，如 [{\"stoken\":\"...\",\"ltoken\":\"...\",\"oneId\":\"...\",\"deviceId\":\"...\",\"code\":\"...\"}, {...}]。填了此项则忽略上面的单账号配置"
+        }
+      ]
+    }
+  ]
+}
