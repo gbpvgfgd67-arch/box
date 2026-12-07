@@ -1,0 +1,171 @@
+{
+  "id": "gbpvgfgd67.box.collection",
+  "name": "签到插件合集",
+  "author": "gbpvgfgd67-arch",
+  "repo": "https://github.com/gbpvgfgd67-arch/box",
+  "apps": [
+    {
+      "id": "ubr.signin",
+      "name": "北京环球一键签到",
+      "desc": "Quantumult X + BoxJS｜不调用 wx.login code，不依赖 wx_server。凭证由 QX 重写自动保存，仅完成每日签到，不自动抽奖。",
+      "keys": [
+        "ubr_token",
+        "ubr_user_id",
+        "ubr_activity_code",
+        "ubr_path_prefix",
+        "ubr_pool_choice",
+        "ubr_notify",
+        "ubr_debug",
+        "ubr_updated_at"
+      ],
+      "settings": [
+        {
+          "id": "ubr_token",
+          "name": "登录 Token（通常无需手填）",
+          "val": "",
+          "type": "textarea",
+          "placeholder": "开启 QX 重写后，打开小程序进入签到页即可自动写入",
+          "rows": 3,
+          "autoGrow": false,
+          "desc": "保存 ArrowAuthorization，需包含 Bearer 前缀。不要把此值发给他人。"
+        },
+        {
+          "id": "ubr_user_id",
+          "name": "userId（通常无需手填）",
+          "val": "",
+          "type": "text",
+          "placeholder": "与 Token 一起自动写入",
+          "desc": "只保存用户 ID，不保存姓名、手机号或身份证等资料。"
+        },
+        {
+          "id": "ubr_pool_choice",
+          "name": "奖池选择（默认不选）",
+          "val": "off",
+          "type": "text",
+          "placeholder": "off / ticket1 / ticket2 / hotel",
+          "desc": "仅在签到接口明确要求选奖池时生效。ticket1=指定日门票5折；ticket2=门票+优速通套餐5折；hotel=酒店5折；off=提示手动选择。"
+        },
+        {
+          "id": "ubr_activity_code",
+          "name": "活动代码",
+          "val": "2026_UBR_YUNYINGQIU",
+          "type": "text",
+          "desc": "当前 HAR 对应活动，正常情况下不要修改。"
+        },
+        {
+          "id": "ubr_path_prefix",
+          "name": "接口前缀",
+          "val": "/2026_ubr_yunyingqiu",
+          "type": "text",
+          "desc": "与活动代码对应，正常情况下不要修改。"
+        },
+        {
+          "id": "ubr_notify",
+          "name": "系统通知",
+          "val": true,
+          "type": "boolean",
+          "desc": "签到结果、Token 更新及失效提醒。"
+        },
+        {
+          "id": "ubr_debug",
+          "name": "调试日志",
+          "val": false,
+          "type": "boolean",
+          "desc": "输出接口路径和请求体，不输出完整 Token。"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "⚡ 一键签到",
+          "script": "https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ubr_signin.js"
+        }
+      ],
+      "author": "本地定制"
+    },
+    {
+      "id": "ybxq",
+      "name": "友邦友享",
+      "author": "@清言",
+      "repo": "",
+      "script": "https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ybxq/ybxq_sign.js",
+      "icon": "https://e-static.aia.com.cn/favicon.ico",
+      "desc": "友邦友享微信小程序「了不起的好习惯」每日打卡脚本。使用抓包获得的长效凭据（stoken/ltoken），无需每次抓包获取微信 code。配合 QuantumultX [task_local] 定时任务实现每日自动打卡领友星。",
+      "keys": [
+        "@ybxq.stoken",
+        "@ybxq.ltoken",
+        "@ybxq.oneId",
+        "@ybxq.deviceId",
+        "@ybxq.code",
+        "@ybxq.accounts"
+      ],
+      "settings": [
+        {
+          "id": "@ybxq.lastResult",
+          "name": "最近一次签到结果（脚本自动写入）",
+          "val": "",
+          "type": "textarea",
+          "app": "ybxq",
+          "intro": "每次脚本运行后自动更新，可在 BoxJS 里直接查看。"
+        }
+      ],
+      "datas": [
+        {
+          "id": "@ybxq.stoken",
+          "name": "stoken（必填）",
+          "val": "",
+          "type": "textarea",
+          "app": "ybxq",
+          "intro": "抓包 oeapi.aia.com.cn 任意请求头里的 stoken（eyJ开头的一长串 JWT，完整复制）"
+        },
+        {
+          "id": "@ybxq.ltoken",
+          "name": "ltoken（必填）",
+          "val": "",
+          "type": "textarea",
+          "app": "ybxq",
+          "intro": "抓包请求头里的 ltoken（32位字符串）"
+        },
+        {
+          "id": "@ybxq.oneId",
+          "name": "oneId（必填）",
+          "val": "",
+          "type": "text",
+          "app": "ybxq",
+          "intro": "抓包请求头里的 oneId"
+        },
+        {
+          "id": "@ybxq.deviceId",
+          "name": "deviceId（必填）",
+          "val": "",
+          "type": "text",
+          "app": "ybxq",
+          "intro": "抓包请求头里的 deviceId（即 openId，oae 开头）"
+        },
+        {
+          "id": "@ybxq.code",
+          "name": "code（必填）",
+          "val": "",
+          "type": "textarea",
+          "app": "ybxq",
+          "intro": "抓包 dayPunch 请求体里的 code 字段原值。服务端只校验非空、不校验时效，抓一次可长期复用"
+        },
+        {
+          "id": "@ybxq.activityTaskRecordId",
+          "name": "activityTaskRecordId（选填）",
+          "val": "",
+          "type": "text",
+          "app": "ybxq",
+          "intro": "个人打卡任务ID。留空脚本会自动从接口发现；仅当自动发现失败时填写"
+        },
+        {
+          "id": "@ybxq.accounts",
+          "name": "多账号（选填）",
+          "val": "",
+          "type": "textarea",
+          "app": "ybxq",
+          "intro": "JSON 数组，每项含 stoken/ltoken/oneId/deviceId/code，如 [{\"stoken\":\"...\",\"ltoken\":\"...\",\"oneId\":\"...\",\"deviceId\":\"...\",\"code\":\"...\"}, {...}]。填了此项则忽略上面的单账号配置"
+        }
+      ]
+    }
+  ]
+}

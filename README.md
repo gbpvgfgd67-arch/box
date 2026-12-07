@@ -1,14 +1,24 @@
 # BoxJS / Quantumult X 插件合集
 
-| 插件 | 说明 | BoxJS 订阅 |
+**统一订阅地址（两个插件都已包含，只需添加一次）**
+
+```text
+https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/boxjs.json
+```
+
+添加后 BoxJS 会同时出现两个面板：**北京环球一键签到**、**友邦友享**。
+
+| 插件 | 说明 | 凭证方式 |
 | --- | --- | --- |
-| 北京环球一键签到 | 环球度假区互动福利站每日签到（Token 版，不走 code） | `https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ubr_boxjs.json` |
-| 友邦友享每日打卡 | 「了不起的好习惯」每日打卡领友星（长效凭据版） | `https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ybxq/ybxq.boxjs.json` |
+| 北京环球一键签到 | 环球度假区互动福利站每日签到 | 自动抓取 Token，不调用 wx code |
+| 友邦友享每日打卡 | 「了不起的好习惯」每日打卡领友星 | 手填 stoken / ltoken 等长效凭据 |
 
 目录：
 
+- `boxjs.json`：统一订阅（推荐，含两个插件）
 - `ubr_signin.js` / `ubr_boxjs.json` / `ubr_signin.conf`：北京环球签到
-- `ybxq/`：友邦友享打卡（脚本、订阅、配置说明）
+- `ybxq/`：友邦友享打卡（脚本、单插件订阅、配置说明）
+- `ubr_boxjs.json`、`ybxq/ybxq.boxjs.json` 为各自的单插件订阅，保留仅作兼容，日常用统一订阅即可
 
 ---
 
@@ -16,13 +26,9 @@
 
 基于小程序抓包适配的 **Token 版**签到插件：不调用 `wx.login code`，不依赖 `wx_server`，不依赖 CryptoJS。
 
-### BoxJS 订阅地址
+### BoxJS 面板
 
-```text
-https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ubr_boxjs.json
-```
-
-添加后出现「北京环球一键签到」，含 **⚡ 一键签到** 按钮。
+统一订阅已包含，打开「北京环球一键签到」即可，含 **⚡ 一键签到** 按钮。
 
 ### Quantumult X 配置
 
@@ -58,11 +64,9 @@ Token 失效后重新进入小程序签到页即可自动更新。
 
 特点：不调用微信 code 换登录态，直接使用抓包得到的 `stoken` / `ltoken` 长效凭据；请求体 AES-256-CBC 加密 + RSA 签名头，纯 JS 实现，QX 无需额外模块（需 iOS 12+）。
 
-### BoxJS 订阅地址
+### BoxJS 面板
 
-```text
-https://raw.githubusercontent.com/gbpvgfgd67-arch/box/main/ybxq/ybxq.boxjs.json
-```
+统一订阅已包含，打开「友邦友享」面板填写凭证即可。
 
 ### Quantumult X 配置
 
